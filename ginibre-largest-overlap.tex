@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Yitzchak Shmalo},
+  pdftitle={The largest eigenvector overlap of a complex Ginibre matrix}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+
+\title{The largest eigenvector overlap of a complex Ginibre matrix}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an $N\times N$ complex Ginibre matrix let $O_{ii}$ be the squared condition numbers of its eigenvalues. Bourgade and Dubach pointed out that the mean number of indices with $O_{ii}>yN^{3/2}$ is about $1/(6y^2)$, and that enough independence would suggest that $\max_iO_{ii}/N^{3/2}$ converges to the Fr\'echet law $\exp(-1/(6y^2))$. We prove that the maximum does converge, to the law $\exp(-1/(12y^2))$. A value of order $N^{3/2}$ is produced by two eigenvalues at distance of order $N^{-3/4}$, and both then have asymptotically the same overlap, so large overlaps come in pairs. We find the limit of the point process formed by the eigenvalues and their rescaled overlaps, a Poisson process in which every point is doubled, and the tail of the maximum for thresholds growing at any rate.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{n:X}Let $X$ be an $N\times N$ matrix with independent complex Gaussian entries, $\E X_{ab}=0$ and $\E|X_{ab}|^2=1/N$. Its eigenvalues \phantomsection\label{n:lambda}$\lambda_1,\dots,\lambda_N$ are almost surely distinct. If $R_i$ and $L_i$ are a right column eigenvector and a left row eigenvector for $\lambda_i$ with $L_iR_i=1$, the diagonal overlap of $\lambda_i$ is
+\begin{equation}\label{eq:overlap}
+O_{ii}=\norm{L_i}^2\norm{R_i}^2 .
+\end{equation}
+It is the square of the condition number of $\lambda_i$: under a perturbation $X+\varepsilon E$ with $\norm E\le1$ the eigenvalue moves by at most $\varepsilon\sqrt{O_{ii}}+O(\varepsilon^2)$. We study
+\[
+\phantomsection\label{n:MN}M_N=\max_{1\le i\le N}O_{ii}.
+\]
+
+The mean of $O_{ii}$ given $\lambda_i=u$ is asymptotically $N(1-|u|^2)$ inside the unit disk \phantomsection\label{n:D}$\D$, as found by Chalker and Mehlig~\cite{CM,MC}. Fyodorov~\cite{Fy} and Bourgade and Dubach~\cite{BD} determined the law of one overlap: $O_{ii}/(N(1-|\lambda_i|^2))$, given that $\lambda_i$ lies near a point of the bulk, converges to the inverse of a Gamma variable of shape two. Osman~\cite{Os} extended this to matrices with general independent entries, in the bulk and at the edge. For the largest overlap, \cite[Corollary~1.2]{BD} shows that with high probability all bulk overlaps lie between $N^{1-\varepsilon}$ and $N^{3/2+\varepsilon}$. In \cite[Remark~2.7]{BD} Bourgade and Dubach note that for bulk eigenvalues the expected number of indices with $O_{ii}\ge yN^{3/2}$ should be asymptotic to $1/(6y^2)$, and that if the overlaps are sufficiently independent this hints towards convergence of $M_N/N^{3/2}$ to the Fr\'echet law with distribution function $\exp(-1/(6y^2))$. Upper bounds on condition numbers for much more general ensembles are proved by Erd\H{o}s and Ji~\cite{EJ}.
+
+The mean number is right, but the overlaps that reach this size are not independent: they arrive in pairs. We prove that $M_N/N^{3/2}$ converges to a Fr\'echet law whose constant is half of the one suggested by independence.
+
+\begin{theorem}\label{thm:max}
+For every $y>0$,
+\[
+\Prob\big(M_N\le yN^{3/2}\big)\longrightarrow\exp\Big(-\frac{1}{12y^2}\Big)\qquad(N\to\infty).
+\]
+\end{theorem}
+In words, the largest overlap is of order $N^{3/2}$, and although about $1/(6y^2)$ indices are expected above $yN^{3/2}$, they come two at a time, so that only $1/(12y^2)$ separate groups remain (Figure~\ref{fig:max} shows simulations).
+\par
+For $y>0$ and a Borel set $B\subset\C$ put
+\[
+\phantomsection\label{n:NN}\mathsf N_N\big(B\times(y,\infty]\big)=\#\{i:\lambda_i\in B,\ O_{ii}>yN^{3/2}\}.
+\]
+
+\begin{theorem}\label{thm:process}
+Let \phantomsection\label{n:Pi}$\mathsf P$ be a Poisson process on $\D\times(0,\infty)$ with intensity
+\begin{equation}\label{eq:intensity}
+\frac{(1-|u|^2)^2}{2\pi y^3}\,d^2u\,dy .
+\end{equation}
+The points $(\lambda_i,O_{ii}/N^{3/2})$ converge to $\mathsf P$ with every point taken twice: for finitely many sets $A_j=B_j\times(a_j,b_j]$ with $0<a_j<b_j\le\infty$, where the boundaries of the Borel sets $B_j$ have area zero,
+\[
+\big(\mathsf N_N(A_j)\big)_j\longrightarrow\big(2\,\mathsf P(A_j)\big)_j\quad\text{in distribution},\qquad\E\,\mathsf N_N(A_j)\longrightarrow2\,\E\,\mathsf P(A_j).
+\]
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_max.pdf}
+\caption{The distribution function of $M_N/N^{3/2}$ in simulations (random seed $1229$) with $20000$, $4000$ and $1500$ matrices for $N=100$, $400$ and $800$, with the limit of Theorem~\ref{thm:max} (solid) and the law $\exp(-1/(6y^2))$ suggested by independence (dashed). At $y=1/2$ the three observed values are $0.682$, $0.666$ and $0.674$; the two curves take the values $0.717$ and $0.513$ there. At these sizes the curves are still away from the limit for small $y$, and the movement is not yet towards it: at $y=1/4$ the values are $0.262$, $0.221$ and $0.203$, while the limit is $0.264$. The two overlaps of a close pair still differ appreciably here (Figure~\ref{fig:pair}).}\label{fig:max}
+\end{figure}
+
+\begin{theorem}\label{thm:tail}
+Let $y=y_N\to\infty$, at any rate. Then
+\[
+\Prob\big(M_N>yN^{3/2}\big)\sim\frac{1}{12y^2},\qquad\E\,\#\{i:O_{ii}>yN^{3/2}\}\sim\frac{1}{6y^2}.
+\]
+Conditionally on $M_N>yN^{3/2}$, with probability tending to one exactly two indices satisfy $O_{ii}>yN^{3/2}$; the ratio of the two overlaps tends to one in probability, and each of the two eigenvalues converges in distribution to the law on $\D$ with density $3(1-|u|^2)^2/\pi$.
+\end{theorem}
+
+The mechanism is the following. When two eigenvalues $\lambda_i,\lambda_j$ are at a small distance $\delta$, their eigenvectors are nearly parallel and both overlaps are large. The Ginibre eigenvalues repel quadratically, so the expected number of pairs at distance below $\delta$ is of order $N^3\delta^4$, and pairs at distance $\delta\asymp N^{-3/4}$, much closer than the typical spacing $N^{-1/2}$, are present with probability of order one. For such a pair both overlaps are close to $(1-|\lambda_i|^2)E/(\Gamma\delta^2)$, which is of order $N^{3/2}$, with the same exponential variable $E$ and the same Gamma variable $\Gamma$ of shape three (Proposition~\ref{prop:marks}). Lemma~\ref{lem:close} shows that an overlap of order $N^{3/2}$ is very unlikely for an eigenvalue with no close neighbour. The description of one overlap as a product of independent factors in~\cite{BD} is the starting point of both.
+
+The smallest gaps between Ginibre eigenvalues are of order $N^{-3/4}$. Their positions and lengths, suitably rescaled, converge to a Poisson process. This was proved by Shi and Jiang~\cite[Theorem~1.1]{SJ}, and by Charlier~\cite{Cha} for general potentials, following the work of Ben Arous and Bourgade~\cite{BB} on other ensembles. For the overlaps one needs in addition their joint limit at the two ends of a short gap. One also has to show that no other eigenvalue reaches the same size.
+
+Section~\ref{sec:det} collects the facts about the Schur form and the determinantal structure that we use. Section~\ref{sec:pairs} treats the overlaps of a close pair, Section~\ref{sec:close} shows that a close neighbour is needed, and Section~\ref{sec:proofs} proves the three theorems. Section~\ref{sec:open} lists open problems.
+
+\section{Schur form and determinantal structure}\label{sec:det}
+
+\leavevmode\phantomsection\label{n:A}It is convenient to work with $A=\sqrt N\,X$, whose entries have mean square one. Overlaps do not change when a matrix is multiplied by a nonzero number. Write \phantomsection\label{n:z}$z_1,\dots,z_N$ for the eigenvalues of $A$, so that $z_i=\sqrt N\lambda_i$, and \phantomsection\label{n:Hz}$H_z$ for the overlap of the eigenvalue $z$.
+
+\subsection{The overlap recursion}
+\leavevmode\phantomsection\label{n:T}We use the Schur form $A=V(Z+T)V^*$ with $V$ unitary, $Z=\mathrm{diag}(z_1,\dots,z_N)$ and $T$ strictly upper triangular. The order of the eigenvalues on the diagonal may be chosen as any measurable function of the set of eigenvalues, and then the entries of $T$ above the diagonal are independent standard complex Gaussians, independent of $Z$ \cite[Section~2.1]{BD}. For the eigenvalue $z=z_s$ in position $s$, a left eigenvector $\ell$ and a right eigenvector $r$ of $Z+T$ with $\ell r=1$ are given by $\ell_n=0$ for $n<s$, by $r_n=0$ for $n>s$, by $\ell_s=r_s=1$, and by
+\begin{equation}\label{eq:rec}
+\ell_n=\frac{\sum_{s\le m<n}\ell_mT_{mn}}{z-z_n}\quad(n>s),\qquad r_m=\frac{\sum_{m<n\le s}T_{mn}r_n}{z-z_m}\quad(m<s),
+\end{equation}
+and $H_z=\norm\ell^2\norm r^2$. If \phantomsection\label{n:En}$\ell_{<n}$ is the vector of the coordinates of $\ell$ before $n$ and $E_n=|\sum_{m<n}\ell_mT_{mn}|^2/\norm{\ell_{<n}}^2$, then
+\begin{equation}\label{eq:prod}
+\norm{\ell_{<n+1}}^2=\norm{\ell_{<n}}^2\Big(1+\frac{E_n}{|z-z_n|^2}\Big),
+\end{equation}
+and conditionally on $Z$ and on the columns of $T$ before the $n$th, $E_n$ is an exponential variable of mean one. Hence the $E_n$, $n>s$, are independent of one another and of $Z$. When $z$ is put first, $r$ is the first basis vector and we recover \cite[Theorem~2.2]{BD}: conditionally on the eigenvalues,
+\begin{equation}\label{eq:BD}
+H_z\stackrel{d}{=}\prod_{w\ne z}\Big(1+\frac{E_w}{|z-w|^2}\Big),
+\end{equation}
+the product over the other eigenvalues $w$, with independent exponential variables $E_w$ of mean one. This holds for one eigenvalue at a time; the overlaps of different eigenvalues are dependent.
+
+\subsection{Correlations and conditioning}
+\leavevmode\phantomsection\label{n:k}For $z\in\C$ let $k_z=e^{-|z|^2/2}(z^j/\sqrt{j!})_{j\ge0}\in\ell^2$. These are unit vectors with $|\ip{k_z}{k_w}|=e^{-|z-w|^2/2}$. Let $\Pi_N$ be the projection onto the first $N$ coordinates and \phantomsection\label{n:psi}$\psi(z)=\Pi_Nk_z$. The eigenvalues of $A$ form the determinantal process with kernel $\ip{\psi(z)}{\psi(w)}/\pi$ \cite{Gin,HKPV}: the correlation functions are
+\[
+\phantomsection\label{n:rho}\rho_m(x_1,\dots,x_m)=\pi^{-m}\det\big(\ip{\psi(x_a)}{\psi(x_b)}\big)_{a,b\le m},
+\]
+and $\rho=\rho_1\le1/\pi$. For distinct points $x=(x_1,\dots,x_m)$ let $P$ be the orthogonal projection onto the orthogonal complement of $\psi(x_1),\dots,\psi(x_m)$. By the Schur complement formula, $\rho_{m+n}(x,y)/\rho_m(x)$ is the determinant $\pi^{-n}\det(\ip{P\psi(y_a)}{P\psi(y_b)})$. So, conditionally on having eigenvalues at $x_1,\dots,x_m$, the remaining $N-m$ eigenvalues form the determinantal process \phantomsection\label{n:Phix}$\Phi_x$ with kernel $\ip{P\psi(a)}{P\psi(b)}/\pi$. Its density $\rho_x(w)=\norm{P\psi(w)}^2/\pi$ satisfies $\rho_x\le\rho$ and $\int_\C(\rho-\rho_x)=m$, and by Hadamard's inequality its correlation functions are at most $\rho_x(y_1)\cdots\rho_x(y_n)$. The matrix $T$ is unaffected by the conditioning.
+
+\leavevmode\phantomsection\label{n:U}The formula $U_ak_z=e^{-i\Imag(z\bar a)}k_{z+a}$ defines a unitary operator $U_a$ on $\ell^2$, since it preserves all inner products of the vectors $k_z$.
+
+\begin{lemma}\label{lem:rep}
+\textup{(a)} $\pi\rho_x(w)\le\min(1,|w-x|^2)$ for one point $x$ and $w\ne x$.
+\textup{(b)} There is a constant $C$ with $\rho_{x,x'}(w)\le C|w-x|^4$ whenever $|x'-x|\le|w-x|\le1$.
+\textup{(c)} Let $x_1,\dots,x_n$ be distinct points, some of which have a parent $p(c)<c$. Then
+\[
+\rho_n(x_1,\dots,x_n)\le\prod_{c\text{ without parent}}\rho(x_c)\prod_{c\text{ with parent}}\frac{|x_c-x_{p(c)}|^2}{\pi}.
+\]
+\end{lemma}
+
+\begin{proof}
+(a) Since $\Pi_N$ is a contraction, the distance from $\psi(w)$ to the line of $\psi(x)$ is at most the distance from $k_w$ to the line of $k_x$, whose square is $1-e^{-|w-x|^2}$. Also $\norm{\psi(w)}\le1$.
+
+(c) The determinant of a Gram matrix is the product over $c$ of the squared distance of the $c$th vector to the span of the earlier ones. This distance is at most $\norm{\psi(x_c)}$, and if $c$ has a parent it is at most the distance to the line of $\psi(x_{p(c)})$, which we have just bounded by $|x_c-x_{p(c)}|$.
+
+(b) Put $h=x'-x$ and $\zeta=w-x$. Applying $U_{-x}$ in $\ell^2$ shows that the distance from $\psi(w)$ to the span of $\psi(x),\psi(x')$ is at most the distance from $k_\zeta$ to the span of $k_0,k_h$. Let $\varphi(s)=(s^j/\sqrt{j!})_{j\ge0}$, an entire function with values in $\ell^2$ and $\norm{\varphi(s)}=e^{|s|^2/2}$. Since $k_\zeta$ is $\varphi(\zeta)$ times a number of modulus at most one, it is enough to bound the distance from $\varphi(\zeta)$ to the span of $\varphi(0),\varphi(h)$. Linear interpolation at $0$ and $h$ leaves the remainder
+\[
+\zeta(\zeta-h)\,\frac{1}{2\pi i}\oint_{|s|=3}\frac{\varphi(s)\,ds}{s(s-h)(s-\zeta)},
+\]
+whose norm is at most $|\zeta|\,|\zeta-h|\,e^{9/2}/4$ because $|s-h|,|s-\zeta|\ge2$ on the circle. As $|\zeta-h|\le2|\zeta|$, the distance is at most $\frac12e^{9/2}|\zeta|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:dens}
+For every $z\in\C$ we have $\big|\pi\rho(z)-\one_{\{|z|<\sqrt N\}}\big|\le e^{-(|z|-\sqrt N)^2}$.
+\end{lemma}
+
+\begin{proof}
+$\pi\rho(z)=\norm{\psi(z)}^2=e^{-|z|^2}\sum_{j<N}|z|^{2j}/j!=\Prob(\Gamma_N>|z|^2)$, where $\Gamma_N$ has the Gamma law of shape $N$. Chernoff's bound gives $\Prob(\Gamma_N\ge t)\le e^{-N(t/N-1-\log(t/N))}$ for $t\ge N$, and the same bound for $\Prob(\Gamma_N\le t)$ when $t\le N$. Since $\tau-1-\log\tau\ge(\sqrt\tau-1)^2$ for $\tau>0$, both are at most $e^{-(\sqrt t-\sqrt N)^2}$.
+\end{proof}
+
+In particular $\rho(\sqrt Nu)\to1/\pi$ for $|u|<1$, $\rho(\sqrt Nu)\to0$ for $|u|>1$, and $\rho(\sqrt Nu)\le\frac1\pi e^{-(|u|-1)_+^2}$, which is integrable in $u$.
+
+\subsection{The process near a close pair}
+\leavevmode\phantomsection\label{n:Phi}Let $\Phi$ be the determinantal process on $\C$ with kernel
+\[
+K_\Phi(a,b)=\frac1\pi e^{-(|a|^2+|b|^2)/2}\sum_{j\ge2}\frac{(a\bar b)^j}{j!}.
+\]
+It is the infinite Ginibre process conditioned to have a double point at the origin.
+
+\begin{lemma}\label{lem:local}
+Let $u_1,\dots,u_k\in\D$ be distinct, $z_i=\sqrt Nu_i$, and $h_i=h_i(N)\to0$, $h_i\ne0$. Let $x=(z_1,z_1+h_1,\dots,z_k,z_k+h_k)$. Then $\rho_{2k}(x)/\prod_i|h_i|^2\to\pi^{-2k}$, and for every $R>0$ the configurations $(\Phi_x-z_i)\cap\{|a|\le R\}$, $i=1,\dots,k$, converge jointly in distribution to independent copies of $\Phi\cap\{|a|\le R\}$.
+\end{lemma}
+
+\begin{proof}
+Let $e_0,e_1,\dots$ be the basis of $\ell^2$. The span of $k_{z_i}$ and $k_{z_i+h_i}$ is the image under $U_{z_i}$ of the span of $k_0=e_0$ and $k_{h_i}$. Since $k_{h}=e^{-|h|^2/2}(e_0+he_1+\dots)$, it has the orthonormal basis $U_{z_i}e_0$, $U_{z_i}f_i$, where $f_i$ is the normalised component of $k_{h_i}$ orthogonal to $e_0$, multiplied by $\bar h_i/|h_i|$, and $f_i\to e_1$. In terms of this basis the pair $(k_{z_i},k_{z_i+h_i})$ is obtained by a triangular matrix with diagonal entries of modulus $1$ and $(1-e^{-|h_i|^2})^{1/2}$.
+
+These basis vectors lie asymptotically in the range of $\Pi_N$. Indeed $\norm{(1-\Pi_N)k_w}^2=1-\pi\rho(w)\to0$ uniformly for $|w-z_i|\le R+1$, by Lemma~\ref{lem:dens}, and $U_{z_i}e_1$ is an integral of the vectors $U_{z_i}k_s$, $|s|=1$, because $e_1=(2\pi i)^{-1}\oint_{|s|=1}\varphi(s)s^{-2}ds$. They are also asymptotically orthonormal together, because $|z_i-z_j|\to\infty$. Applying $\Pi_N$ to the triangular relations gives
+\[
+\det\mathrm{Gram}\big(\psi(x_1),\dots,\psi(x_{2k})\big)=\prod_i(1-e^{-|h_i|^2})\,\det\mathrm{Gram}(\Pi_NU_{z_i}e_0,\Pi_NU_{z_i}f_i)_i,
+\]
+and the last determinant tends to one. This is the first claim.
+
+The projection $1-P$ is therefore the sum over the vectors $g$ of the basis above of $g\ip{\cdot}{g}$, up to an error that tends to zero in norm. Hence for $|a|,|b|\le R$, uniformly,
+\[
+\ip{P\psi(z_i+a)}{P\psi(z_j+b)}=\ip{k_{z_i+a}}{k_{z_j+b}}-\sum_g\ip{k_{z_i+a}}{g}\ip{g}{k_{z_j+b}}+o(1).
+\]
+For $i\ne j$ this tends to zero. For $i=j$ only the two vectors at $z_i$ contribute in the limit, and since $k_{z_i+a}=e^{i\Imag(a\bar z_i)}U_{z_i}k_a$ the right side is $e^{i\Imag(a\bar z_i)-i\Imag(b\bar z_i)}\pi K_\Phi(a,b)+o(1)$. The unimodular factors cancel in every determinant. So the correlation functions of the translated configurations converge uniformly to those of independent copies of $\Phi$. They are bounded by $\pi^{-n}$, so the factorial moments of the numbers of points converge and determine the limit law.
+\end{proof}
+
+\section{The overlaps of a close pair}\label{sec:pairs}
+
+\leavevmode\phantomsection\label{n:d}Let $y=y_N\ge1$ and put
+\[
+d_N=(Ny^2)^{-1/4}.
+\]
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_pair.pdf}
+\caption{For the same matrices, the distribution function of the ratio $O_{jj}/M_N$, where $O_{ii}=M_N$ and $\lambda_j$ is the eigenvalue nearest to $\lambda_i$. The medians are $0.67$, $0.72$ and $0.74$ for $N=100$, $400$ and $800$; over the matrices with $M_N\geq N^{3/2}$ they are $0.76$, $0.80$ and $0.85$. By Proposition~\ref{prop:marks} the two overlaps of a close pair have the same limit. The approach is slow. Among the matrices with $M_N>N^{3/2}$, the eigenvalue nearest to the maximiser also has its overlap above $N^{3/2}$ in a fraction $0.53$, $0.56$ and $0.61$ of the cases for $N=100$, $400$ and $800$.}\label{fig:pair}
+\end{figure}
+
+\begin{proposition}\label{prop:marks}
+Let $u_1,\dots,u_k\in\D$ be distinct and $v_1,\dots,v_k\in\C\setminus\{0\}$, and put $z_i=\sqrt Nu_i$, $h_i=d_Nv_i$. Conditionally on eigenvalues at $z_1,z_1+h_1,\dots,z_k,z_k+h_k$, the $2k$ numbers
+\[
+\frac{H_{z_i}}{yN^{3/2}},\qquad\frac{H_{z_i+h_i}}{yN^{3/2}}\qquad(i=1,\dots,k)
+\]
+converge jointly in distribution to $(\Theta_i,\Theta_i)_{i\le k}$, where
+\begin{equation}\label{eq:theta}
+\Theta_i=\frac{(1-|u_i|^2)\,E_i}{|v_i|^2\,\Gamma_i},
+\end{equation}
+the variables $E_1,\dots,E_k$ are exponential of mean one, $\Gamma_1,\dots,\Gamma_k$ have the Gamma law of shape three, and all of them are independent.
+\end{proposition}
+
+The proof takes the rest of this section. We need two facts.
+
+\subsection{The nearby eigenvalues}
+\begin{lemma}\label{lem:radial}
+Let the points $a$ of $\Phi$ carry independent exponential marks $E_a$ of mean one and let \phantomsection\label{n:QR}$Q_R=\prod_{a\in\Phi,\,|a|\le R}(1+E_a/|a|^2)$. Then $Q_R/R^2$ converges in distribution, as $R\to\infty$, to $1/\Gamma$, where $\Gamma$ has the Gamma law of shape three.
+\end{lemma}
+
+\begin{proof}
+Restrict the sum in $K_\Phi$ to $2\le j\le J$. The resulting process has $J-1$ points. Integrating its density over the arguments of the points shows that the squared moduli have the law of a random permutation of independent variables $S_n$, $3\le n\le J+1$, with $S_n$ of Gamma law with shape $n$. This is Kostlan's computation~\cite{Ko}. Letting $J\to\infty$, the number and positions of the radii of $\Phi$ in $[0,R]$ are those of the variables $S_n\le R^2$, $n\ge3$. Therefore
+\[
+Q_R\stackrel{d}{=}\prod_{n\ge3,\,S_n\le R^2}(1+E_n/S_n),
+\]
+with independent exponential $E_n$. Put $m=\lfloor R^2\rfloor$. The variables $B_n=S_n/(S_n+E_n)$ are independent with the Beta law of parameters $(n,1)$, so for integers $p\ge0$,
+\[
+\E\Big(\prod_{n=3}^mB_n\Big)^p=\prod_{n=3}^m\frac{n}{n+p},
+\]
+which are the moments of the Beta law with parameters $(3,m-2)$. Since $m$ times such a variable tends in law to $\Gamma$, the product $m^{-1}\prod_{n=3}^m(1+E_n/S_n)$ tends in law to $1/\Gamma$.
+
+It remains to compare the two products, that is, to show that
+\[
+\sum_{n\ge3}\big|\one_{\{S_n\le R^2\}}-\one_{\{n\le m\}}\big|\log(1+E_n/S_n)\longrightarrow0\quad\text{in probability.}
+\]
+The terms with $|n-m|\le m^{2/3}$ have total mean at most $\sum\E E_n\,\E S_n^{-1}=\sum(n-1)^{-1}=O(m^{-1/3})$. Outside this range we show that with high probability no term is present. By the bound used for Lemma~\ref{lem:dens}, $\Prob(S_n\ge t)$ for $t\ge n$, and $\Prob(S_n\le t)$ for $t\le n$, are at most $e^{-(\sqrt t-\sqrt n)^2}$. The sum of $\Prob(S_n>m)$ over $n<m-m^{2/3}$ is at most $me^{-m^{1/3}/4}$, and the sum of $\Prob(S_n\le m+1)$ over $n>m+m^{2/3}$ also tends to zero.
+\end{proof}
+
+\subsection{The distant eigenvalues}
+\begin{lemma}\label{lem:far}
+Let $x$ be as in Lemma~\ref{lem:local}, fix $i$, write $u=u_i$, $z=z_i$, and let $\mu\in\{z,z+h_i\}$. Let the points $w$ of $\Phi_x$ carry independent exponential marks $E_w$ of mean one and put \phantomsection\label{n:F}
+\[
+F=\sum_{w\in\Phi_x,\,|w-z|>R}\log\Big(1+\frac{E_w}{|\mu-w|^2}\Big).
+\]
+Then for every $\delta>0$,
+\[
+\lim_{R\to\infty}\limsup_{N\to\infty}\Prob\Big(\Big|F-\log\frac{N(1-|u|^2)}{R^2}\Big|>\delta\Big)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $R\ge3$ and $N$ so large that $|h_i|\le1$, and put $f(w)=|\mu-w|^{-2}\one_{\{|w-z|>R\}}$. Recall that $\rho_x\le\rho\le1/\pi$. Since $0\le t-\log(1+t)\le t^2/2$ for $t\ge0$ and $\E E_w^2=2$,
+\[
+\E\Big|F-\sum_wE_wf(w)\Big|\le\int_\C f^2\rho_x\le(R-1)^{-2}.
+\]
+The variable $\sum_w(E_w-1)f(w)$ has variance $\E\sum_wf(w)^2\le(R-1)^{-2}$. For the determinantal process $\Phi_x$, whose kernel is Hermitian, the variance of $Y=\sum_wf(w)$ is at most $\int f^2\rho_x$, so it is at most $(R-1)^{-2}$ as well. It remains to show that $\E Y=\log(N(1-|u|^2)/R^2)+O(1/R)+o(1)$. We have $\E Y=\int f\rho_x$, and
+\[
+0\le\int f(\rho-\rho_x)\le\frac{2k}{(R-1)^2}.
+\]
+Moving the pole from $\mu$ to $z$ costs at most $5|h_i|\int_{|w-z|>R}|w-z|^{-3}\rho=O(1/R)$. By Lemma~\ref{lem:dens} we may then replace $\pi\rho$ by the indicator of $\{|w|<\sqrt N\}$. The error is at most $\int_{|w-z|>R}e^{-(|w|-\sqrt N)^2}|w-z|^{-2}d^2w/\pi$, and it tends to zero. Indeed, where $\big||w|-\sqrt N\big|\le(1-|u|)\sqrt N/2$ one has $|w-z|\ge(1-|u|)\sqrt N/2$, and the Gaussian integrates to $O(\sqrt N)$. Elsewhere it is exponentially small in $N$. Finally, if $\tau(\theta)$ is the distance from $z$ to the circle of radius $\sqrt N$ in the direction $\theta$, then
+\[
+\frac1\pi\int_{\{|w|<\sqrt N,\,|w-z|>R\}}\frac{d^2w}{|w-z|^2}=\frac1\pi\int_0^{2\pi}\log\frac{\tau(\theta)}{R}\,d\theta=\log\frac{N-|z|^2}{R^2},
+\]
+since $\tau(\theta)\tau(\theta+\pi)=N-|z|^2$ (the power of the point $z$).
+\end{proof}
+
+\subsection{Proof of Proposition \ref{prop:marks}}
+Fix $R$ and take $N$ so large that the disks of radius $R$ about the $z_i$ are disjoint. Order the diagonal of the Schur form as follows: first $z_1,z_1+h_1,\dots,z_k,z_k+h_k$; then the other eigenvalues within distance $R$ of $z_1$, by increasing distance from $z_1$; then those for $z_2$, and so on; then all the rest. Fix $i$, let $s=2i-1$, write $u,z,h$ for $u_i,z_i,h_i$, and let \phantomsection\label{n:g}$g_i=T_{s,s+1}$, a standard complex Gaussian. Let $r,\ell$ be the eigenvectors~\eqref{eq:rec} for $z$, in position $s$, and $r',\ell'$ those for $z+h$, in position $s+1$.
+
+\emph{Right eigenvectors.} We have $r_s=1$, $r'_{s+1}=1$ and $r'_s=g_i/h$. The coordinates before $s$ solve a triangular system whose matrix is the leading $(s-1)$ block of $Z+T$ shifted by the eigenvalue. That block has fixed size, its entries above the diagonal are Gaussian, and its diagonal entries are at distance of order $\sqrt N$ from $z$. So the inverse of the shifted block tends to zero in probability, and $\norm r^2\to1$, $\norm{hr'}^2=|g_i|^2+o(1)$ in probability.
+
+\emph{Left eigenvectors.} By~\eqref{eq:rec}, $\ell_s=1$ and $\ell_{s+1}=-g_i/h$, while $\ell'_s=0$ and $\ell'_{s+1}=1$. So $(h\ell_s,h\ell_{s+1})\to(0,-g_i)$. Continue the recursion through the later positions. At a position $n$ that belongs to another pair or to the disk of another $z_j$, the denominator $z-z_n$ or $z+h-z_n$ tends to infinity, so $h\ell_n$ and $\ell'_n$ tend to zero. At a position $n$ in the disk of $z_i$, write $z_n=z+a_n$. By Lemma~\ref{lem:local} the numbers $|a_n|$ stay away from zero in probability, so the denominators $-a_n$ and $h-a_n$ differ by a relative amount that tends to zero. Hence the recursion for $h\ell$ is, up to errors that tend to zero, $-g_i$ times the recursion for $\ell'$. The latter is the recursion for the left eigenvector of the eigenvalue $0$ in a triangular matrix with diagonal $0,a_1,a_2,\dots$ and the Gaussian entries of the corresponding columns. Let $Q_i$ be the squared norm of $\ell'$ up to the end of the disk of $z_i$. Then the squared norm of $h\ell$ up to the same position is $|g_i|^2Q_i+o(1)$ in probability. By Lemma~\ref{lem:local}, and by~\eqref{eq:prod} applied to that matrix, $Q_i$ converges in distribution to the variable $Q_R$ of Lemma~\ref{lem:radial}. The columns used for different $i$ are disjoint and do not contain any $g_j$, so in the limit the variables $g_i$ and $Q_i$, $i\le k$, are all independent.
+
+\emph{The remaining columns.} By~\eqref{eq:prod}, $\norm\ell^2$ is its value at the end of the disk of $z_i$ times the product of the factors $1+E_n/|z-z_n|^2$ over the later positions, and the $E_n$ are independent exponentials, independent of $Z$. The later positions hold all eigenvalues outside the disk of $z_i$ except the $2k$ points of $x$ and the points in the disks of $z_j$ with $j<i$. The latter are finitely many in probability and are far from $z_i$. So the logarithm of the product is, up to $o(1)$ in probability, a variable $F_i$ with the law described in Lemma~\ref{lem:far}. The same holds for $\ell'$, with a variable $F_i'$.
+
+Altogether,
+\[
+|h|^2H_z=\big(|g_i|^2Q_i+o(1)\big)e^{F_i},\qquad|h|^2H_{z+h}=\big(|g_i|^2Q_i+o(1)\big)e^{F'_i}.
+\]
+Divide by $N(1-|u|^2)$ and write $e^{F_i}=\frac{N(1-|u|^2)}{R^2}e^{\eta_i}$. Lemma~\ref{lem:far} shows that $\eta_i$ is small in probability if $R$ is large and then $N$ is large, and Lemma~\ref{lem:radial} gives $Q_R/R^2\to1/\Gamma$ as $R\to\infty$. Hence $|h_i|^2H_{z_i}/(N(1-|u_i|^2))$ and $|h_i|^2H_{z_i+h_i}/(N(1-|u_i|^2))$ both converge in distribution to $|g_i|^2/\Gamma_i$, jointly in $i$ and with the same limit \cite[Theorem~3.2]{Bil}. Since $|h_i|^2=|v_i|^2/(\sqrt N\,y)$, this is~\eqref{eq:theta} with $E_i=|g_i|^2$.\qed
+
+\section{A large overlap needs a close neighbour}\label{sec:close}
+
+\leavevmode\phantomsection\label{n:delta}For an eigenvalue $z$ of $A$ let $\delta(z)$ be its distance to the nearest other eigenvalue.
+
+\begin{lemma}\label{lem:close}
+Let $2<\beta<3$ and $c>0$. There is $C$, depending on $\beta$ and $c$ only, such that for all $N\ge2$, $y\ge1$ and $L\ge1$,
+\[
+\E\,\#\{z:H_z>cyN^{3/2},\ \delta(z)>Ld_N\}\le\frac{C}{y^2}\big(L^{4-2\beta}+N^{1-\beta/2}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f(t)=\E(1+E/t^2)^\beta$ for an exponential variable $E$ of mean one. Then $f(t)\le C t^{-2\beta}$ for $t\le1$, and $f(t)\le1+\beta t^{-2}+Ct^{-4}$ for $t\ge1$. By~\eqref{eq:BD}, $\E(H_z^\beta\mid Z)=\prod_{w\ne z}f(|z-w|)$, so Markov's inequality gives
+\[
+\Prob(H_z>cyN^{3/2}\mid Z)\le(cyN^{3/2})^{-\beta}\prod_{w\ne z}f(|z-w|).
+\]
+We use two facts. If a determinantal process has density $\rho^\circ$ and correlation functions bounded by products of $\rho^\circ$, and $F\ge0$, then $\E\prod_w(1+F(w))\le\exp\int F\rho^\circ$. And for every $z$,
+\[
+\int_{|w-z|>1}\frac{\rho(w)}{|w-z|^2}\,d^2w\le\int_{1<|w-z|<\sqrt N}\frac{d^2w}{\pi|w-z|^2}+\frac1N\int_\C\rho=\log N+1.
+\]
+
+\emph{Eigenvalues with $\delta(z)>1$.} Condition on an eigenvalue at $z$. On the event $\delta(z)>1$ the product is at most $\prod_{w\in\Phi_z}(1+(f(|w-z|)-1)\one_{\{|w-z|>1\}})$, and $\rho_z\le\rho$, so its mean is at most $\exp\int_{|w-z|>1}(f(|w-z|)-1)\rho(w)\le CN^\beta$. Integrating against $\rho(z)$, whose integral is $N$, the expected number of such $z$ with $H_z>cyN^{3/2}$ is at most $CN\cdot N^\beta(yN^{3/2})^{-\beta}=Cy^{-\beta}N^{1-\beta/2}$, which is at most $Cy^{-2}N^{1-\beta/2}$ because $y\ge1$ and $\beta>2$.
+
+\emph{Eigenvalues with $Ld_N<\delta(z)\le1$.} Let $z'$ be the nearest neighbour of $z$ and $t=|z-z'|$. Condition on eigenvalues at $z$ and $z'$; all other eigenvalues are at distance at least $t$ from $z$. The product is $f(t)$ times a product over $\Phi_{z,z'}$, and the mean of the latter, restricted to that event, is at most $\exp\int_{|w-z|>t}(f(|w-z|)-1)\rho_{z,z'}(w)$. On $t<|w-z|\le1$ we have $\rho_{z,z'}(w)\le C|w-z|^4$ by Lemma~\ref{lem:rep}(b), and $\int_0^1r^{-2\beta}r^4\,r\,dr$ is finite because $\beta<3$. The part $|w-z|>1$ is bounded as before. So the mean is at most $CN^\beta$. The density of the pair is at most $\rho(z)|z'-z|^2/\pi$ by Lemma~\ref{lem:rep}(c). Summing over ordered pairs, the expected number is at most
+\[
+C N^\beta(yN^{3/2})^{-\beta}\int\rho(z)\,d^2z\int_{Ld_N\le t\le1}t^2f(t)\,t\,dt\le Cy^{-\beta}N^{1-\beta/2}(Ld_N)^{4-2\beta}.
+\]
+Since $d_N^{4-2\beta}=N^{\beta/2-1}y^{\beta-2}$, the right side is $Cy^{-2}L^{4-2\beta}$.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+\leavevmode\phantomsection\label{n:pairs}Let $\cR=\{v:\Real v>0\}$. Each unordered pair of eigenvalues of $A$ is written once as $(z,z')$ with $z'-z\in\cR$ (ties have probability zero). Put
+\[
+u=\frac{z}{\sqrt N},\quad v=\frac{z'-z}{d_N},\quad\xi=\frac{H_z}{yN^{3/2}},\quad\xi'=\frac{H_{z'}}{yN^{3/2}}.
+\]
+Fix $L\ge1$ and call the pair short if $|v|\le L$.
+
+\begin{lemma}\label{lem:pp}
+\textup{(a)} For bounded measurable $\Fcal(u,v,\xi,\xi')$ that is continuous at almost every point of the limit,
+\[
+y^2\,\E\sum_{\text{short}}\Fcal\longrightarrow\int_\D\int_{\cR,\,|v|\le L}\E\,\Fcal(u,v,\Theta,\Theta)\,\frac{|v|^2}{\pi^2}\,d^2v\,d^2u,
+\]
+where $\Theta$ is as in~\eqref{eq:theta}.
+\textup{(b)} For products of such functions over $k$ pairs with $2k$ distinct endpoints the analogous limit, with the factor $y^{2k}$, is the product of the $k$ one-pair integrals.
+\textup{(c)} The expected number of ordered $k$-tuples of distinct short pairs in which some endpoint occurs twice tends to zero when $y=1$. For $k=2$ it is $O(N^{-1}y^{-4})$ for every $y\ge1$.
+\end{lemma}
+
+\begin{proof}
+(a) The expectation is $\int\!\int\rho_2(z,z+h)\,\E\,\Fcal$ over $z\in\C$ and $h\in\cR$ with $|h|\le Ld_N$, where the inner expectation is conditional on eigenvalues at $z,z+h$. Substituting $z=\sqrt Nu$, $h=d_Nv$ gives the factor $Nd_N^2$. By Lemma~\ref{lem:rep}(c), $\rho_2\le\rho(\sqrt Nu)d_N^2|v|^2/\pi$, and $Nd_N^4=y^{-2}$, which gives an integrable majorant. For $|u|<1$, Lemma~\ref{lem:local} and Proposition~\ref{prop:marks} give the limit of the integrand; for $|u|>1$ it tends to zero by Lemma~\ref{lem:dens}.
+
+(b) is the same computation with Lemma~\ref{lem:rep}(c), Lemma~\ref{lem:local} and Proposition~\ref{prop:marks} for $k$ pairs.
+
+(c) Join the endpoints of each pair by an edge. For each connected component with $q$ vertices choose a spanning tree and apply Lemma~\ref{lem:rep}(c): the root contributes at most $\int\rho=N$ and every other vertex at most $\int_{|h|\le Ld_N}|h|^2d^2h/\pi\le L^4d_N^4$. So a component contributes $O(N(L^4/(Ny^2))^{q-1})=O(N^{2-q}y^{-2(q-1)})$. A repeated endpoint forces a component with $q\ge3$.
+\end{proof}
+
+When $y=1$ and $\Fcal$ does not depend on the overlaps, parts (a) and (b) are the Poisson limit for the smallest gaps~\cite{SJ,Cha}.
+
+\begin{proof}[Proof of Theorem \ref{thm:process}]
+Take $y=1$. By Lemma~\ref{lem:pp}, all factorial moments of the numbers of short pairs with $(u,\xi)$ in the sets $A_j$ (taken disjoint without loss of generality) converge to those of independent Poisson variables. The indicators may be used because the limit law of $(u,\xi)$ gives no mass to the boundaries. So these numbers, say $\mathsf P_{N,L}(A_j)$, converge to $\mathsf P_L(A_j)$, where $\mathsf P_L$ is the Poisson process whose mean on $B\times(t,\infty]$ is
+\[
+\int_{B\cap\D}\int_{\cR,\,|v|\le L}\Prob\Big(\frac{(1-|u|^2)E}{|v|^2\,\Gamma}>t\Big)\frac{|v|^2}{\pi^2}\,d^2v\,d^2u .
+\]
+Now $\mathsf N_N(A_j)=2\,\mathsf P_{N,L}(A_j)$ for all $j$ unless one of three things happens: some eigenvalue with $H_z>(\min_ja_j)N^{3/2}$ has $\delta(z)>Ld_N$; two short pairs share an endpoint; or for some short pair one of $(u,\xi)$, $(z'/\sqrt N,\xi')$ lies in some $A_j$ and the other does not. By Lemma~\ref{lem:close} the first has probability $O(L^{4-2\beta}+N^{1-\beta/2})$. The second tends to zero by Lemma~\ref{lem:pp}(c), and the third too, since $(z'-z)/\sqrt N\to0$, the two marks have the same limit by Proposition~\ref{prop:marks}, and that limit has no atoms. The same three bounds apply to expectations. Let $N\to\infty$ and then $L\to\infty$.
+
+It remains to compute the limit of the means. For $W>0$,
+\[
+\int_{\cR}\one_{\{|v|^2<W/t\}}\frac{|v|^2}{\pi^2}\,d^2v=\frac{W^2}{4\pi t^2}.
+\]
+With $W=(1-|u|^2)E/\Gamma$ we have $\E E^2=2$ and $\E\,\Gamma^{-2}=1/2$, so the mean of $\mathsf P_\infty$ on $B\times(t,\infty]$ is $\int_{B\cap\D}(1-|u|^2)^2d^2u/(4\pi t^2)$, which is that of~\eqref{eq:intensity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:max}]
+Apply Theorem~\ref{thm:process} with $A=\C\times(y,\infty]$. Then $\Prob(M_N\le yN^{3/2})=\Prob(\mathsf N_N(A)=0)\to\Prob(\mathsf P(A)=0)$, and
+\[
+\E\,\mathsf P(A)=\int_\D\frac{(1-|u|^2)^2}{4\pi y^2}\,d^2u=\frac{1}{12y^2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:tail}]
+Let $y\to\infty$, so the marks are measured in units $yN^{3/2}$. \phantomsection\label{n:shortW}Let $W$ be the number of short pairs with $\max(\xi,\xi')>1$ and $W_2$ the number with $\min(\xi,\xi')>1$. The two marks converge to the same variable, which has no atom at $1$, so by Lemma~\ref{lem:pp}(a) both $y^2\E W$ and $y^2\E W_2$ tend to the number $\kappa_L$ obtained by taking $\Fcal=\one_{\{\Theta>1\}}$, and $\kappa_L\to1/12$ as $L\to\infty$. By Lemma~\ref{lem:pp}(b,c), $\E\,W(W-1)=O_L(y^{-4})$. Consequently $\Prob(W_2\ge1)=(\kappa_L+o(1))y^{-2}$ and $\Prob(W\ge2)=o(y^{-2})$. By Lemma~\ref{lem:close}, the expected number of eigenvalues with $H_z>yN^{3/2}$ and $\delta(z)>Ld_N$ is at most $Cy^{-2}(L^{4-2\beta}+N^{1-\beta/2})$. Every eigenvalue with $H_z>yN^{3/2}$ is one of these or lies in a short pair counted by $W$. Hence
+\[
+\kappa_L+o(1)\le y^2\Prob(M_N>yN^{3/2})\le\kappa_L+CL^{4-2\beta}+o(1),
+\]
+and similarly $2\kappa_L+o(1)\le y^2\,\E\#\{z:H_z>yN^{3/2}\}\le2\kappa_L+CL^{4-2\beta}+o(1)$; for the lower bound, eigenvalues belonging to two short pairs cost $O(N^{-1}y^{-4})$ by Lemma~\ref{lem:pp}(c). Letting $L\to\infty$ gives the two asymptotics.
+
+On the event that $W=W_2=1$ and no eigenvalue with $H_z>yN^{3/2}$ has $\delta(z)>Ld_N$, exactly the two endpoints of one short pair exceed the threshold. By the bounds above this event has probability at least $(\kappa_L-CL^{4-2\beta}-o(1))y^{-2}$. The statement on the ratio follows from Lemma~\ref{lem:pp}(a), because $\xi/\xi'\to1$ under the conditioning of Proposition~\ref{prop:marks}. The statement on positions follows from Lemma~\ref{lem:pp}(a) with $\Fcal$ depending on $u$ through a continuous function, since the limit density of $u$ is proportional to $(1-|u|^2)^2$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Find the limit law of the largest overlap for the real Ginibre ensemble. There the eigenvalues form a Pfaffian process with real eigenvalues and conjugate pairs, and the upper triangular part of the real Schur form is block triangular, so neither the product~\eqref{eq:BD} nor the radial computation of Lemma~\ref{lem:radial} is available in the form used here.
+\item Is the law $\exp(-1/(12y^2))$ universal for matrices with independent, identically distributed complex entries? The law of one overlap is universal~\cite{Os}. Our proof uses the Gaussian Schur form and determinantal formulas at every step, including for pairs of eigenvalues at distance $N^{-3/4}$, far below the typical spacing.
+\item Treat the elliptic ensemble, where the mean of one overlap is known~\cite{CFW} and the correlation kernel is built from Hermite polynomials. Lemmas~\ref{lem:rep} and~\ref{lem:local} use the monomial basis and the translations of the Fock space, and Lemma~\ref{lem:far} uses that the limiting density is uniform on a disk.
+\item Give a rate of convergence in Theorem~\ref{thm:max}. The local limits in Lemma~\ref{lem:local} and Proposition~\ref{prop:marks} are proved by compactness and give none. The simulations of Figures~\ref{fig:max} and~\ref{fig:pair} indicate that the approach is slow.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The research was carried out by Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+
+The \LaTeX{} source, the simulation program, the program that draws the figures and their data are available at\newline \url{https://github.com/yspennstate/ginibre-largest-overlap}.\newline The proofs use no computer calculation, and no statement rests on the figures. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at \url{https://github.com/yspennstate/brain-framework-public}. Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. The author chose the area and directed the work. Three AI agents took part. An OpenAI Codex agent produced a first derivation of the results for the elliptic Ginibre ensemble, including the pairing of large overlaps, the constant $1/12$ and the tail for growing thresholds. A first Anthropic Claude agent (model Claude Sonnet 5.6) checked parts of the argument for the Ginibre case by hand, searched the literature, and ran floating-point simulations of matrices of size up to 800, which showed the largest overlaps arriving in pairs. A second Claude agent (model Claude Sonnet 5.6) restricted the statements to the Ginibre ensemble, rewrote the proofs in full, wrote the text, and wrote and ran the programs for the two figures. No formal verification was run. The author is responsible for the content of the paper, for every mathematical claim and any remaining error, and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Bil} P.~Billingsley, \emph{Convergence of Probability Measures}, 2nd ed., Wiley, New York, 1999. \href{https://doi.org/10.1002/9780470316962}{doi:10.1002/9780470316962}.
+\bibitem{BB} G.~Ben Arous and P.~Bourgade, \emph{Extreme gaps between eigenvalues of random matrices}, Ann. Probab. \textbf{41} (2013), 2648--2681. \href{https://doi.org/10.1214/11-AOP710}{doi:10.1214/11-AOP710}.
+\bibitem{BD} P.~Bourgade and G.~Dubach, \emph{The distribution of overlaps between eigenvectors of Ginibre matrices}, Probab. Theory Related Fields \textbf{177} (2020), 397--464. \href{https://doi.org/10.1007/s00440-019-00953-x}{doi:10.1007/s00440-019-00953-x}, \href{https://arxiv.org/abs/1801.01219}{arXiv:1801.01219}.
+\bibitem{CM} J.~T. Chalker and B.~Mehlig, \emph{Eigenvector statistics in non-Hermitian random matrix ensembles}, Phys. Rev. Lett. \textbf{81} (1998), 3367--3370. \href{https://doi.org/10.1103/PhysRevLett.81.3367}{doi:10.1103/PhysRevLett.81.3367}.
+\bibitem{Cha} C.~Charlier, \emph{Smallest gaps of the two-dimensional Coulomb gas}, Forum Math. Sigma \textbf{14} (2026), e150. \href{https://arxiv.org/abs/2507.23502}{arXiv:2507.23502}.
+\bibitem{CFW} M.~J. Crumpton, Y.~V. Fyodorov and T.~R. W\"urfel, \emph{Mean eigenvector self-overlap in the real and complex elliptic Ginibre ensembles at strong and weak non-Hermiticity}, Ann. Henri Poincar\'e \textbf{26} (2025), 2069--2116. \href{https://doi.org/10.1007/s00023-024-01530-2}{doi:10.1007/s00023-024-01530-2}.
+\bibitem{EJ} L.~Erd\H{o}s and H.~C. Ji, \emph{Wegner estimate and upper bound on the eigenvalue condition number of non-Hermitian random matrices}, Comm. Pure Appl. Math. \textbf{77} (2024), 3785--3840. \href{https://doi.org/10.1002/cpa.22201}{doi:10.1002/cpa.22201}.
+\bibitem{Fy} Y.~V. Fyodorov, \emph{On statistics of bi-orthogonal eigenvectors in real and complex Ginibre ensembles: combining partial Schur decomposition with supersymmetry}, Comm. Math. Phys. \textbf{363} (2018), 579--603. \href{https://doi.org/10.1007/s00220-018-3163-3}{doi:10.1007/s00220-018-3163-3}.
+\bibitem{Gin} J.~Ginibre, \emph{Statistical ensembles of complex, quaternion, and real matrices}, J. Math. Phys. \textbf{6} (1965), 440--449. \href{https://doi.org/10.1063/1.1704292}{doi:10.1063/1.1704292}.
+\bibitem{HKPV} J.~B. Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian Analytic Functions and Determinantal Point Processes}, University Lecture Series \textbf{51}, American Mathematical Society, Providence, 2009. \href{https://doi.org/10.1090/ulect/051}{doi:10.1090/ulect/051}.
+\bibitem{Ko} E.~Kostlan, \emph{On the spectra of Gaussian matrices}, Linear Algebra Appl. \textbf{162/164} (1992), 385--388. \href{https://doi.org/10.1016/0024-3795(92)90386-O}{doi:10.1016/0024-3795(92)90386-O}.
+\bibitem{SJ} D.~Shi and Y.~Jiang, \emph{Smallest gaps between eigenvalues of random matrices with complex Ginibre, Wishart and universal unitary ensembles}, preprint, 2012. \href{https://arxiv.org/abs/1207.4240}{arXiv:1207.4240}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MC} B.~Mehlig and J.~T. Chalker, \emph{Statistical properties of eigenvectors in non-Hermitian Gaussian random matrix ensembles}, J. Math. Phys. \textbf{41} (2000), 3233--3256. \href{https://doi.org/10.1063/1.533302}{doi:10.1063/1.533302}.
+\bibitem{Os} M.~Osman, \emph{Universality for diagonal eigenvector overlaps of non-Hermitian random matrices}, preprint, 2024. \href{https://arxiv.org/abs/2409.16144}{arXiv:2409.16144}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{8pt}\setlength{\pdflinkmargin}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$X$, $N$ & Ginibre matrix and its size & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:X]{p.~\pageref*{n:X}}\\[2pt]
+$\lambda_i$ & eigenvalues of the matrix $X$ & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:lambda]{p.~\pageref*{n:lambda}}\\[2pt]
+$L_i$, $R_i$, $O_{ii}$ & left and right eigenvectors, diagonal overlap & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[eq:overlap]{p.~\pageref*{eq:overlap}}\\[2pt]
+$M_N$ & largest diagonal overlap & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:MN]{p.~\pageref*{n:MN}}\\[2pt]
+$\D$ & open unit disk & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:D]{p.~\pageref*{n:D}}\\[2pt]
+$\mathsf N_N$ & counting measure of eigenvalues and rescaled overlaps & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:NN]{p.~\pageref*{n:NN}}\\[2pt]
+$\mathsf P$ & limiting Poisson process & \leavevmode\hyperref[sec:intro]{\S\ref*{sec:intro}} & \leavevmode\hyperref[n:Pi]{p.~\pageref*{n:Pi}}\\[2pt]
+$A$, $z_i$ & the matrix $\sqrt N X$ and its eigenvalues & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:A]{p.~\pageref*{n:A}}\\[2pt]
+$H_z$ & overlap of the eigenvalue $z$ of $A$ & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:Hz]{p.~\pageref*{n:Hz}}\\[2pt]
+$Z$, $T$, $\ell$, $r$ & diagonal and strictly upper part of the Schur form, left and right eigenvectors there & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:T]{p.~\pageref*{n:T}}\\[2pt]
+$E_n$, $E_w$ & exponential variables of mean one & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:En]{p.~\pageref*{n:En}}\\[2pt]
+$k_z$, $\psi(z)$ & coherent state and its truncation to $N$ coordinates & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:k]{p.~\pageref*{n:k}}\\[2pt]
+$\rho_m$, $\rho$ & correlation functions and density of the eigenvalues & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:rho]{p.~\pageref*{n:rho}}\\[2pt]
+$\Phi_x$, $\rho_x$, $P$ & remaining eigenvalues given eigenvalues at $x$, their density, the projection defining them & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:Phix]{p.~\pageref*{n:Phix}}\\[2pt]
+$U_a$ & translation operator on the Fock space & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:U]{p.~\pageref*{n:U}}\\[2pt]
+$\Phi$, $K_\Phi$ & limit of the eigenvalues around a close pair, and its kernel & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}} & \leavevmode\hyperref[n:Phi]{p.~\pageref*{n:Phi}}\\[2pt]
+$u_1,\dots,u_k$ & distinct points of the open unit disk near which the pairs of eigenvalues are taken & \leavevmode\hyperref[sec:det]{\S\ref*{sec:det}}, \hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[lem:local]{p.~\pageref*{lem:local}}\\[2pt]
+$y$, $d_N$ & threshold parameter and the matching pair distance & \leavevmode\hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[n:d]{p.~\pageref*{n:d}}\\[2pt]
+$\Theta_i$, $\Gamma_i$ & limit of the two overlaps of a pair, Gamma variable of shape three & \leavevmode\hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[eq:theta]{p.~\pageref*{eq:theta}}\\[2pt]
+$Q_R$, $Q_i$, $z_n$ & factor from the eigenvalues within distance $R$ of a pair, the squared norm $Q_i$ up to the end of that disk, and an eigenvalue in it & \leavevmode\hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[n:QR]{p.~\pageref*{n:QR}}\\[2pt]
+$F$ & logarithm of the factor from the distant eigenvalues & \leavevmode\hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[n:F]{p.~\pageref*{n:F}}\\[2pt]
+$\delta(z)$ & distance from $z$ to the nearest other eigenvalue & \leavevmode\hyperref[sec:close]{\S\ref*{sec:close}} & \leavevmode\hyperref[n:delta]{p.~\pageref*{n:delta}}\\[2pt]
+$\cR$, $(z,z')$, $u$, $v$, $\xi$, $\xi'$ & right half plane, oriented pair and its rescaled position, separation and overlaps & \leavevmode\hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \leavevmode\hyperref[n:pairs]{p.~\pageref*{n:pairs}}\\[2pt]
+$W$, $W_2$, $\kappa_L$, $L$ & numbers of short pairs with one or with both overlaps above the level, limit constant of $y^2\E W$, bound on the separation of a short pair & \leavevmode\hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \leavevmode\hyperref[n:shortW]{p.~\pageref*{n:shortW}}\\[2pt]
+$g_i$ & Schur entry joining the two eigenvalues of pair $i$ & \leavevmode\hyperref[sec:pairs]{\S\ref*{sec:pairs}} & \leavevmode\hyperref[n:g]{p.~\pageref*{n:g}}\\[2pt]
+\end{longtable}
+
+\end{document}
